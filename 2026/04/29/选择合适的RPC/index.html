@@ -19,12 +19,12 @@
   <meta name="author" content="Wenjie Zhu">
   <meta name="keywords" content="">
   
-    <meta name="description" content="选择合适的RPCRPC（Remote Procedure Call）即远程过程调用，随着微服务的兴起，每个服务都拥有自己的数据库，负责各自的模块，例如 keystone（认证服务）负责用户信息、权限认证的内容，workOrder（工单服务）负责工单的流程流转。在 workOrder 中，可能也需要查询一些用户的信息，但用户信息表并不在该服务的数据库中，因此就需要调用 keystone 服务来获取用">
+    <meta name="description" content="选择合适的 RPCRPC（Remote Procedure Call）即远程过程调用，随着微服务的兴起，每个服务都拥有自己的数据库，负责各自的模块，例如 keystone（认证服务）负责用户信息、权限认证的内容，workOrder（工单服务）负责工单的流程流转。在 workOrder 中，可能也需要查询一些用户的信息，但用户信息表并不在该服务的数据库中，因此就需要调用 keystone 服务来获取">
 <meta property="og:type" content="article">
-<meta property="og:title" content="选择合适的RPC">
+<meta property="og:title" content="选择合适的 RPC">
 <meta property="og:url" content="https://zhuwenjie0716.github.io/2026/04/29/%E9%80%89%E6%8B%A9%E5%90%88%E9%80%82%E7%9A%84RPC/index.html">
 <meta property="og:site_name" content="Hexo">
-<meta property="og:description" content="选择合适的RPCRPC（Remote Procedure Call）即远程过程调用，随着微服务的兴起，每个服务都拥有自己的数据库，负责各自的模块，例如 keystone（认证服务）负责用户信息、权限认证的内容，workOrder（工单服务）负责工单的流程流转。在 workOrder 中，可能也需要查询一些用户的信息，但用户信息表并不在该服务的数据库中，因此就需要调用 keystone 服务来获取用">
+<meta property="og:description" content="选择合适的 RPCRPC（Remote Procedure Call）即远程过程调用，随着微服务的兴起，每个服务都拥有自己的数据库，负责各自的模块，例如 keystone（认证服务）负责用户信息、权限认证的内容，workOrder（工单服务）负责工单的流程流转。在 workOrder 中，可能也需要查询一些用户的信息，但用户信息表并不在该服务的数据库中，因此就需要调用 keystone 服务来获取">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://zhuwenjie0716.github.io/img/image-20250408134939549.png">
 <meta property="og:image" content="https://zhuwenjie0716.github.io/img/image-20250408140948466.png">
@@ -32,7 +32,7 @@
 <meta property="og:image" content="https://zhuwenjie0716.github.io/img/image-20250408141829179.png">
 <meta property="og:image" content="https://zhuwenjie0716.github.io/img/image-20250408152726493.png">
 <meta property="article:published_time" content="2026-04-29T00:12:01.000Z">
-<meta property="article:modified_time" content="2026-05-22T08:51:12.000Z">
+<meta property="article:modified_time" content="2026-11-02T01:37:36.395Z">
 <meta property="article:author" content="Wenjie Zhu">
 <meta property="article:tag" content="计算机网络">
 <meta property="article:tag" content="RPC">
@@ -41,7 +41,7 @@
   
   
   
-  <title>选择合适的RPC - Hexo</title>
+  <title>选择合适的 RPC - Hexo</title>
 
   <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
 
@@ -316,7 +316,7 @@
       <div class="banner-text text-center fade-in-up">
         <div class="h2">
           
-            <span id="subtitle" data-typed-text="选择合适的RPC"></span>
+            <span id="subtitle" data-typed-text="选择合适的 RPC"></span>
           
         </div>
 
@@ -402,12 +402,12 @@
       <div class="container nopadding-x-md" id="board-ctn">
         <div id="board">
           <article class="post-content mx-auto">
-            <h1 id="seo-header">选择合适的RPC</h1>
+            <h1 id="seo-header">选择合适的 RPC</h1>
             
             
               <div class="markdown-body">
                 
-                <h1 id="选择合适的RPC"><a href="#选择合适的RPC" class="headerlink" title="选择合适的RPC"></a>选择合适的RPC</h1><p>RPC（Remote Procedure Call）即远程过程调用，随着微服务的兴起，每个服务都拥有自己的数据库，负责各自的模块，例如 keystone（认证服务）负责用户信息、权限认证的内容，workOrder（工单服务）负责工单的流程流转。在 workOrder 中，可能也需要查询一些用户的信息，但用户信息表并不在该服务的数据库中，因此就需要调用 keystone 服务来获取用户信息，调用其他服务获取信息就是一次远程过程调用。</p>
+                <h1 id="选择合适的-RPC"><a href="#选择合适的-RPC" class="headerlink" title="选择合适的 RPC"></a>选择合适的 RPC</h1><p>RPC（Remote Procedure Call）即远程过程调用，随着微服务的兴起，每个服务都拥有自己的数据库，负责各自的模块，例如 keystone（认证服务）负责用户信息、权限认证的内容，workOrder（工单服务）负责工单的流程流转。在 workOrder 中，可能也需要查询一些用户的信息，但用户信息表并不在该服务的数据库中，因此就需要调用 keystone 服务来获取用户信息，调用其他服务获取信息就是一次远程过程调用。</p>
 <p>说个题外话，也不是完全都要这么实现。我见的对实时性要求不高的服务，可能会在服务中建一个叫 UserCache 的表，定时从真正的用户表同步数据，虽然这也需要服务调用，但针对本服务获取用户信息来讲，就可以查询 Cache 表而不用进行服务间调用。另外，也可以直连对方的数据库，使用 jdbcTemplate 等进行数据库直接查询等，不过这里只讨论 RPC 就是了。</p>
 <h2 id="RPC-中的三个问题"><a href="#RPC-中的三个问题" class="headerlink" title="RPC 中的三个问题"></a>RPC 中的三个问题</h2><p>我们知道 Socket 网络通信，实际上就可以在不同的服务间进行请求，但是如果调用一下对方的服务，都需要手动来创建 socket，也太复杂难懂了，而且还会有以下的问题。</p>
 <p>RPC 既然叫远程过程调用，那肯定跟本地调用是不一样的，不一样在什么地方呢？思考一个减法的场景：</p>
@@ -547,7 +547,7 @@
 
   <div class="license-box my-3">
     <div class="license-title">
-      <div>选择合适的RPC</div>
+      <div>选择合适的 RPC</div>
       <div>https://zhuwenjie0716.github.io/2026/04/29/选择合适的RPC/</div>
     </div>
     <div class="license-meta">
@@ -602,8 +602,8 @@
                   <article class="post-next col-6">
                     
                     
-                      <a href="/2026/04/28/IO%E5%A4%9A%E8%B7%AF%E5%A4%8D%E7%94%A8%E4%B8%8D%E5%90%8C%E5%AE%9E%E7%8E%B0%E5%8F%8A%E5%AF%B9%E6%AF%94/" title="IO多路复用不同实现及对比">
-                        <span class="hidden-mobile">IO多路复用不同实现及对比</span>
+                      <a href="/2026/04/28/IO%E5%A4%9A%E8%B7%AF%E5%A4%8D%E7%94%A8%E4%B8%8D%E5%90%8C%E5%AE%9E%E7%8E%B0%E5%8F%8A%E5%AF%B9%E6%AF%94/" title="IO 多路复用不同实现及对比">
+                        <span class="hidden-mobile">IO 多路复用不同实现及对比</span>
                         <span class="visible-mobile">下一篇</span>
                         <i class="iconfont icon-arrowright"></i>
                       </a>

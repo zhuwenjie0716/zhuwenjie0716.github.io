@@ -19,19 +19,19 @@
   <meta name="author" content="Wenjie Zhu">
   <meta name="keywords" content="">
   
-    <meta name="description" content="系统性能优化之HTTP1.1篇由于 HTTP 头部使用 ASCII 编码方式，这造成它往往达到几 KB，而且滥用的 Cookie 头部进一步增大了体积。与此同时，REST 架构的无状态特性还要求每个请求都得重传 HTTP 头部，这就使消息的有效信息比重难以提高。 在不升级协议的情况下，有 3 种优化思路：首先是通过缓存避免发送 HTTP 请求；其次，如果不得不发起请求，那么就得思考如何才能减少请求">
+    <meta name="description" content="系统性能优化之 HTTP&#x2F;1.1 篇由于 HTTP 头部使用 ASCII 编码方式，这造成它往往达到几 KB，而且滥用的 Cookie 头部进一步增大了体积。与此同时，REST 架构的无状态特性还要求每个请求都得重传 HTTP 头部，这就使消息的有效信息比重难以提高。 在不升级协议的情况下，有 3 种优化思路：首先是通过缓存避免发送 HTTP 请求；其次，如果不得不发起请求，那么就得思考">
 <meta property="og:type" content="article">
-<meta property="og:title" content="系统性能优化之HTTP1.1篇">
+<meta property="og:title" content="系统性能优化之 HTTP&#x2F;1.1 篇">
 <meta property="og:url" content="https://zhuwenjie0716.github.io/2026/04/25/%E7%B3%BB%E7%BB%9F%E6%80%A7%E8%83%BD%E4%BC%98%E5%8C%96%E4%B9%8BHTTP1-1%E7%AF%87/index.html">
 <meta property="og:site_name" content="Hexo">
-<meta property="og:description" content="系统性能优化之HTTP1.1篇由于 HTTP 头部使用 ASCII 编码方式，这造成它往往达到几 KB，而且滥用的 Cookie 头部进一步增大了体积。与此同时，REST 架构的无状态特性还要求每个请求都得重传 HTTP 头部，这就使消息的有效信息比重难以提高。 在不升级协议的情况下，有 3 种优化思路：首先是通过缓存避免发送 HTTP 请求；其次，如果不得不发起请求，那么就得思考如何才能减少请求">
+<meta property="og:description" content="系统性能优化之 HTTP&#x2F;1.1 篇由于 HTTP 头部使用 ASCII 编码方式，这造成它往往达到几 KB，而且滥用的 Cookie 头部进一步增大了体积。与此同时，REST 架构的无状态特性还要求每个请求都得重传 HTTP 头部，这就使消息的有效信息比重难以提高。 在不升级协议的情况下，有 3 种优化思路：首先是通过缓存避免发送 HTTP 请求；其次，如果不得不发起请求，那么就得思考">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://zhuwenjie0716.github.io/img/image-20250630175141930.png">
 <meta property="og:image" content="https://zhuwenjie0716.github.io/img/image-20250630175614482.png">
 <meta property="og:image" content="https://zhuwenjie0716.github.io/img/image-20250630175840983.png">
 <meta property="og:image" content="https://zhuwenjie0716.github.io/img/image-20250701085303286.png">
 <meta property="article:published_time" content="2026-04-25T05:19:28.000Z">
-<meta property="article:modified_time" content="2026-05-22T08:51:12.000Z">
+<meta property="article:modified_time" content="2026-11-02T01:37:36.393Z">
 <meta property="article:author" content="Wenjie Zhu">
 <meta property="article:tag" content="性能优化">
 <meta property="article:tag" content="计算机网络">
@@ -41,7 +41,7 @@
   
   
   
-  <title>系统性能优化之HTTP1.1篇 - Hexo</title>
+  <title>系统性能优化之 HTTP/1.1 篇 - Hexo</title>
 
   <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
 
@@ -316,7 +316,7 @@
       <div class="banner-text text-center fade-in-up">
         <div class="h2">
           
-            <span id="subtitle" data-typed-text="系统性能优化之HTTP1.1篇"></span>
+            <span id="subtitle" data-typed-text="系统性能优化之 HTTP/1.1 篇"></span>
           
         </div>
 
@@ -339,7 +339,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          1.6k 字
+          1.7k 字
         
       </span>
     
@@ -402,12 +402,12 @@
       <div class="container nopadding-x-md" id="board-ctn">
         <div id="board">
           <article class="post-content mx-auto">
-            <h1 id="seo-header">系统性能优化之HTTP1.1篇</h1>
+            <h1 id="seo-header">系统性能优化之 HTTP/1.1 篇</h1>
             
             
               <div class="markdown-body">
                 
-                <h1 id="系统性能优化之HTTP1-1篇"><a href="#系统性能优化之HTTP1-1篇" class="headerlink" title="系统性能优化之HTTP1.1篇"></a>系统性能优化之HTTP1.1篇</h1><p>由于 HTTP 头部使用 ASCII 编码方式，这造成它往往达到几 KB，而且滥用的 Cookie 头部进一步增大了体积。与此同时，REST 架构的无状态特性还要求每个请求都得重传 HTTP 头部，这就使消息的有效信息比重难以提高。</p>
+                <h1 id="系统性能优化之-HTTP-1-1-篇"><a href="#系统性能优化之-HTTP-1-1-篇" class="headerlink" title="系统性能优化之 HTTP&#x2F;1.1 篇"></a>系统性能优化之 HTTP&#x2F;1.1 篇</h1><p>由于 HTTP 头部使用 ASCII 编码方式，这造成它往往达到几 KB，而且滥用的 Cookie 头部进一步增大了体积。与此同时，REST 架构的无状态特性还要求每个请求都得重传 HTTP 头部，这就使消息的有效信息比重难以提高。</p>
 <p>在不升级协议的情况下，有 3 种优化思路：<code>首先是通过缓存避免发送 HTTP 请求；其次，如果不得不发起请求，那么就得思考如何才能减少请求的个数；最后则是减少服务器响应的体积</code>。</p>
 <h2 id="缓存"><a href="#缓存" class="headerlink" title="缓存"></a>缓存</h2><p>客户端缓存：浏览器把收到的请求和响应保存在磁盘上，关键字为 （url + 部分请求头部），这样后续发生请求时，就可以先从本地磁盘上找，查询磁盘的几十毫秒相对于慢了上百倍且不稳定的网络请求要好的多。不过当服务器的资源更新后，如何让客户端感知呢？服务端在首次响应时返回一个<code>预计过期时间</code>和<code>消息摘要</code>，当客户端发现已经过期了就会重新发送请求。</p>
 <p><img src="/img/image-20250630175141930.png" srcset="/img/loading.gif" lazyload alt="image-20250630175141930"></p>
@@ -469,13 +469,6 @@
   <a href="/categories/%E6%80%A7%E8%83%BD%E4%BC%98%E5%8C%96/" class="category-chain-item">性能优化</a>
   
   
-    <span>></span>
-    
-  <a href="/categories/%E6%80%A7%E8%83%BD%E4%BC%98%E5%8C%96/%E9%80%9A%E7%94%A8/" class="category-chain-item">通用</a>
-  
-  
-
-  
 
       </span>
     
@@ -504,7 +497,7 @@
 
   <div class="license-box my-3">
     <div class="license-title">
-      <div>系统性能优化之HTTP1.1篇</div>
+      <div>系统性能优化之 HTTP/1.1 篇</div>
       <div>https://zhuwenjie0716.github.io/2026/04/25/系统性能优化之HTTP1-1篇/</div>
     </div>
     <div class="license-meta">
@@ -549,9 +542,9 @@
                   <article class="post-prev col-6">
                     
                     
-                      <a href="/2026/04/26/%E6%95%B0%E5%AD%97%E8%AF%81%E4%B9%A6%E4%B8%8EHTTPS/" title="数字证书与HTTPS">
+                      <a href="/2026/04/26/%E6%95%B0%E5%AD%97%E8%AF%81%E4%B9%A6%E4%B8%8EHTTPS/" title="数字证书与 HTTPS">
                         <i class="iconfont icon-arrowleft"></i>
-                        <span class="hidden-mobile">数字证书与HTTPS</span>
+                        <span class="hidden-mobile">数字证书与 HTTPS</span>
                         <span class="visible-mobile">上一篇</span>
                       </a>
                     

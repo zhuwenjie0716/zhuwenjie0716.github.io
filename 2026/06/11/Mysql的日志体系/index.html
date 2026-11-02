@@ -19,12 +19,12 @@
   <meta name="author" content="Wenjie Zhu">
   <meta name="keywords" content="">
   
-    <meta name="description" content="Mysql的日志体系提起 redo log、binlog、undo log，使用 Mysql 的人一般都能说上一些内容，诸如：两阶段提交，事务的隔离性，但可能会对 WAL（Write-Ahead Log 预写日志） 本身有些陌生。 Mysql 中的索引数据（主键索引包含数据）按照 B+ 树存储，当一个更新的 sql 语句需要改动数十万行数据，不妨思考一下该如何实现？ 最简单的方案是：首先根据更新语">
+    <meta name="description" content="Mysql 的日志体系提起 redo log、binlog、undo log，使用 Mysql 的人一般都能说上一些内容，诸如：两阶段提交，事务的隔离性，但可能会对 WAL（Write-Ahead Log 预写日志） 本身有些陌生。 Mysql 中的索引数据（主键索引包含数据）按照 B+ 树存储，当一个更新的 sql 语句需要改动数十万行数据，不妨思考一下该如何实现？ 最简单的方案是：首先根据更新">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Mysql的日志体系">
+<meta property="og:title" content="Mysql 的日志体系">
 <meta property="og:url" content="https://zhuwenjie0716.github.io/2026/06/11/Mysql%E7%9A%84%E6%97%A5%E5%BF%97%E4%BD%93%E7%B3%BB/index.html">
 <meta property="og:site_name" content="Hexo">
-<meta property="og:description" content="Mysql的日志体系提起 redo log、binlog、undo log，使用 Mysql 的人一般都能说上一些内容，诸如：两阶段提交，事务的隔离性，但可能会对 WAL（Write-Ahead Log 预写日志） 本身有些陌生。 Mysql 中的索引数据（主键索引包含数据）按照 B+ 树存储，当一个更新的 sql 语句需要改动数十万行数据，不妨思考一下该如何实现？ 最简单的方案是：首先根据更新语">
+<meta property="og:description" content="Mysql 的日志体系提起 redo log、binlog、undo log，使用 Mysql 的人一般都能说上一些内容，诸如：两阶段提交，事务的隔离性，但可能会对 WAL（Write-Ahead Log 预写日志） 本身有些陌生。 Mysql 中的索引数据（主键索引包含数据）按照 B+ 树存储，当一个更新的 sql 语句需要改动数十万行数据，不妨思考一下该如何实现？ 最简单的方案是：首先根据更新">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://zhuwenjie0716.github.io/img/image-20260610172341503.png">
 <meta property="og:image" content="https://zhuwenjie0716.github.io/img/image-20260610172609744.png">
@@ -33,7 +33,7 @@
 <meta property="og:image" content="https://zhuwenjie0716.github.io/img/image-20251029153240053.png">
 <meta property="og:image" content="https://zhuwenjie0716.github.io/img/image-20251029153503395.png">
 <meta property="article:published_time" content="2026-06-11T00:21:33.000Z">
-<meta property="article:modified_time" content="2026-06-12T09:35:16.000Z">
+<meta property="article:modified_time" content="2026-11-02T01:37:36.386Z">
 <meta property="article:author" content="Wenjie Zhu">
 <meta property="article:tag" content="Mysql">
 <meta property="article:tag" content="数据库">
@@ -42,7 +42,7 @@
   
   
   
-  <title>Mysql的日志体系 - Hexo</title>
+  <title>Mysql 的日志体系 - Hexo</title>
 
   <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
 
@@ -317,7 +317,7 @@
       <div class="banner-text text-center fade-in-up">
         <div class="h2">
           
-            <span id="subtitle" data-typed-text="Mysql的日志体系"></span>
+            <span id="subtitle" data-typed-text="Mysql 的日志体系"></span>
           
         </div>
 
@@ -403,12 +403,12 @@
       <div class="container nopadding-x-md" id="board-ctn">
         <div id="board">
           <article class="post-content mx-auto">
-            <h1 id="seo-header">Mysql的日志体系</h1>
+            <h1 id="seo-header">Mysql 的日志体系</h1>
             
             
               <div class="markdown-body">
                 
-                <h1 id="Mysql的日志体系"><a href="#Mysql的日志体系" class="headerlink" title="Mysql的日志体系"></a>Mysql的日志体系</h1><p>提起 redo log、binlog、undo log，使用 Mysql 的人一般都能说上一些内容，诸如：两阶段提交，事务的隔离性，但可能会对 WAL（Write-Ahead Log 预写日志） 本身有些陌生。</p>
+                <h1 id="Mysql-的日志体系"><a href="#Mysql-的日志体系" class="headerlink" title="Mysql 的日志体系"></a>Mysql 的日志体系</h1><p>提起 redo log、binlog、undo log，使用 Mysql 的人一般都能说上一些内容，诸如：两阶段提交，事务的隔离性，但可能会对 WAL（Write-Ahead Log 预写日志） 本身有些陌生。</p>
 <p>Mysql 中的索引数据（主键索引包含数据）按照 B+ 树存储，当一个更新的 sql 语句需要改动数十万行数据，不妨思考一下该如何实现？</p>
 <p>最简单的方案是：首先根据更新语句的索引找到需要更新的条目，更新磁盘上对应的数据，更新完成后 sql 返回执行成功的结果。</p>
 <p>那这个方案有什么问题：</p>
@@ -520,27 +520,6 @@
             <div>
               <div class="post-metas my-3">
   
-    <div class="post-meta mr-3 d-flex align-items-center">
-      <i class="iconfont icon-category"></i>
-      
-
-<span class="category-chains">
-  
-  
-    
-      <span class="category-chain">
-        
-  <a href="/categories/%E6%95%B0%E6%8D%AE%E5%BA%93/" class="category-chain-item">数据库</a>
-  
-  
-
-      </span>
-    
-  
-</span>
-
-    </div>
-  
   
     <div class="post-meta">
       <i class="iconfont icon-tags"></i>
@@ -559,7 +538,7 @@
 
   <div class="license-box my-3">
     <div class="license-title">
-      <div>Mysql的日志体系</div>
+      <div>Mysql 的日志体系</div>
       <div>https://zhuwenjie0716.github.io/2026/06/11/Mysql的日志体系/</div>
     </div>
     <div class="license-meta">

@@ -19,17 +19,17 @@
   <meta name="author" content="Wenjie Zhu">
   <meta name="keywords" content="">
   
-    <meta name="description" content="Redis源码分析之ziplist篇如果提到双向链表，我们应该很熟悉，每一个对象都有三个字段  指向前驱节点的指针； 指向后向节点的指针； 该节点的数据。  双向链表可以在两端执行 O(1) 级别的操作，缺点是可能产生内存碎片，对空间利用率低（每个节点除了存储数据还要存指向相邻节点的指针） 而 ziplist 就是一个特殊编码的双向链表，它特殊在哪里呢？  ziplist 每个节点没有使用前后指针">
+    <meta name="description" content="Redis 源码分析之 ziplist 篇如果提到双向链表，我们应该很熟悉，每一个对象都有三个字段  指向前驱节点的指针； 指向后向节点的指针； 该节点的数据。  双向链表可以在两端执行 O(1) 级别的操作，缺点是可能产生内存碎片，对空间利用率低（每个节点除了存储数据还要存指向相邻节点的指针） 而 ziplist 就是一个特殊编码的双向链表，它特殊在哪里呢？  ziplist 每个节点没有使用前">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Redis源码分析之ziplist篇">
+<meta property="og:title" content="Redis 源码分析之 ziplist 篇">
 <meta property="og:url" content="https://zhuwenjie0716.github.io/2026/05/15/Redis%E6%BA%90%E7%A0%81%E5%88%86%E6%9E%90%E4%B9%8Bziplist%E7%AF%87/index.html">
 <meta property="og:site_name" content="Hexo">
-<meta property="og:description" content="Redis源码分析之ziplist篇如果提到双向链表，我们应该很熟悉，每一个对象都有三个字段  指向前驱节点的指针； 指向后向节点的指针； 该节点的数据。  双向链表可以在两端执行 O(1) 级别的操作，缺点是可能产生内存碎片，对空间利用率低（每个节点除了存储数据还要存指向相邻节点的指针） 而 ziplist 就是一个特殊编码的双向链表，它特殊在哪里呢？  ziplist 每个节点没有使用前后指针">
+<meta property="og:description" content="Redis 源码分析之 ziplist 篇如果提到双向链表，我们应该很熟悉，每一个对象都有三个字段  指向前驱节点的指针； 指向后向节点的指针； 该节点的数据。  双向链表可以在两端执行 O(1) 级别的操作，缺点是可能产生内存碎片，对空间利用率低（每个节点除了存储数据还要存指向相邻节点的指针） 而 ziplist 就是一个特殊编码的双向链表，它特殊在哪里呢？  ziplist 每个节点没有使用前">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://zhuwenjie0716.github.io/img/073af5eeabbac436e8878ef9f598072e.png">
 <meta property="og:image" content="https://zhuwenjie0716.github.io/img/a87e3937feefd00f3e638677f66e200a.png">
 <meta property="article:published_time" content="2026-05-15T00:07:50.000Z">
-<meta property="article:modified_time" content="2026-05-22T08:57:00.000Z">
+<meta property="article:modified_time" content="2026-11-02T01:37:36.389Z">
 <meta property="article:author" content="Wenjie Zhu">
 <meta property="article:tag" content="源码分析">
 <meta property="article:tag" content="Redis">
@@ -38,7 +38,7 @@
   
   
   
-  <title>Redis源码分析之ziplist篇 - Hexo</title>
+  <title>Redis 源码分析之 ziplist 篇 - Hexo</title>
 
   <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
 
@@ -313,7 +313,7 @@
       <div class="banner-text text-center fade-in-up">
         <div class="h2">
           
-            <span id="subtitle" data-typed-text="Redis源码分析之ziplist篇"></span>
+            <span id="subtitle" data-typed-text="Redis 源码分析之 ziplist 篇"></span>
           
         </div>
 
@@ -399,12 +399,12 @@
       <div class="container nopadding-x-md" id="board-ctn">
         <div id="board">
           <article class="post-content mx-auto">
-            <h1 id="seo-header">Redis源码分析之ziplist篇</h1>
+            <h1 id="seo-header">Redis 源码分析之 ziplist 篇</h1>
             
             
               <div class="markdown-body">
                 
-                <h1 id="Redis源码分析之ziplist篇"><a href="#Redis源码分析之ziplist篇" class="headerlink" title="Redis源码分析之ziplist篇"></a>Redis源码分析之ziplist篇</h1><p>如果提到双向链表，我们应该很熟悉，每一个对象都有三个字段</p>
+                <h1 id="Redis-源码分析之-ziplist-篇"><a href="#Redis-源码分析之-ziplist-篇" class="headerlink" title="Redis 源码分析之 ziplist 篇"></a>Redis 源码分析之 ziplist 篇</h1><p>如果提到双向链表，我们应该很熟悉，每一个对象都有三个字段</p>
 <ul>
 <li>指向前驱节点的指针；</li>
 <li>指向后向节点的指针；</li>
@@ -507,13 +507,6 @@
   <a href="/categories/%E6%BA%90%E7%A0%81%E5%88%86%E6%9E%90/" class="category-chain-item">源码分析</a>
   
   
-    <span>></span>
-    
-  <a href="/categories/%E6%BA%90%E7%A0%81%E5%88%86%E6%9E%90/Redis/" class="category-chain-item">Redis</a>
-  
-  
-
-  
 
       </span>
     
@@ -540,7 +533,7 @@
 
   <div class="license-box my-3">
     <div class="license-title">
-      <div>Redis源码分析之ziplist篇</div>
+      <div>Redis 源码分析之 ziplist 篇</div>
       <div>https://zhuwenjie0716.github.io/2026/05/15/Redis源码分析之ziplist篇/</div>
     </div>
     <div class="license-meta">
@@ -595,8 +588,8 @@
                   <article class="post-next col-6">
                     
                     
-                      <a href="/2026/05/14/Redis%E6%BA%90%E7%A0%81%E5%88%86%E6%9E%90%E4%B9%8Brobj%E7%AF%87/" title="Redis源码分析之robj篇">
-                        <span class="hidden-mobile">Redis源码分析之robj篇</span>
+                      <a href="/2026/05/14/Redis%E6%BA%90%E7%A0%81%E5%88%86%E6%9E%90%E4%B9%8Brobj%E7%AF%87/" title="Redis 源码分析之 robj 篇">
+                        <span class="hidden-mobile">Redis 源码分析之 robj 篇</span>
                         <span class="visible-mobile">下一篇</span>
                         <i class="iconfont icon-arrowright"></i>
                       </a>

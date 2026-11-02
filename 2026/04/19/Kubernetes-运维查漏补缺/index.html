@@ -19,15 +19,15 @@
   <meta name="author" content="Wenjie Zhu">
   <meta name="keywords" content="">
   
-    <meta name="description" content="Kubernetes查漏补缺在【超聚变】的日子里天天跟 Kubernetes 打交道，即使如此对它的认识依旧浅显，只是停留在部署服务、定位问题上，虽然我还曾基于 CRD 设计出了服务插件化接入，但对深层的控制和网络等依旧知之甚浅。 一部分原因是当时忙于业务和毕设，没有太多精力去深入，另一方面毕竟 Kubernetes 建立在 Google 大规模运行生产工作负载十几年经验 的基础上，结合了社区中最">
+    <meta name="description" content="Kubernetes 查漏补缺在【超聚变】的日子里天天跟 Kubernetes 打交道，即使如此对它的认识依旧浅显，只是停留在部署服务、定位问题上，虽然我还曾基于 CRD 设计出了服务插件化接入，但对深层的控制和网络等依旧知之甚浅。 一部分原因是当时忙于业务和毕设，没有太多精力去深入，另一方面毕竟 Kubernetes 建立在 Google 大规模运行生产工作负载十几年经验 的基础上，结合了社区中">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Kubernetes 查漏补缺">
 <meta property="og:url" content="https://zhuwenjie0716.github.io/2026/04/19/Kubernetes-%E8%BF%90%E7%BB%B4%E6%9F%A5%E6%BC%8F%E8%A1%A5%E7%BC%BA/index.html">
 <meta property="og:site_name" content="Hexo">
-<meta property="og:description" content="Kubernetes查漏补缺在【超聚变】的日子里天天跟 Kubernetes 打交道，即使如此对它的认识依旧浅显，只是停留在部署服务、定位问题上，虽然我还曾基于 CRD 设计出了服务插件化接入，但对深层的控制和网络等依旧知之甚浅。 一部分原因是当时忙于业务和毕设，没有太多精力去深入，另一方面毕竟 Kubernetes 建立在 Google 大规模运行生产工作负载十几年经验 的基础上，结合了社区中最">
+<meta property="og:description" content="Kubernetes 查漏补缺在【超聚变】的日子里天天跟 Kubernetes 打交道，即使如此对它的认识依旧浅显，只是停留在部署服务、定位问题上，虽然我还曾基于 CRD 设计出了服务插件化接入，但对深层的控制和网络等依旧知之甚浅。 一部分原因是当时忙于业务和毕设，没有太多精力去深入，另一方面毕竟 Kubernetes 建立在 Google 大规模运行生产工作负载十几年经验 的基础上，结合了社区中">
 <meta property="og:locale" content="zh_CN">
 <meta property="article:published_time" content="2026-04-19T09:16:05.000Z">
-<meta property="article:modified_time" content="2026-10-13T13:00:58.540Z">
+<meta property="article:modified_time" content="2026-11-02T01:37:36.385Z">
 <meta property="article:author" content="Wenjie Zhu">
 <meta property="article:tag" content="Kubernetes">
 <meta name="twitter:card" content="summary_large_image">
@@ -400,7 +400,7 @@
             
               <div class="markdown-body">
                 
-                <h1 id="Kubernetes查漏补缺"><a href="#Kubernetes查漏补缺" class="headerlink" title="Kubernetes查漏补缺"></a>Kubernetes查漏补缺</h1><p>在【超聚变】的日子里天天跟 Kubernetes 打交道，即使如此对它的认识依旧浅显，只是停留在部署服务、定位问题上，虽然我还曾基于 CRD 设计出了服务插件化接入，但对深层的控制和网络等依旧知之甚浅。</p>
+                <h1 id="Kubernetes-查漏补缺"><a href="#Kubernetes-查漏补缺" class="headerlink" title="Kubernetes 查漏补缺"></a>Kubernetes 查漏补缺</h1><p>在【超聚变】的日子里天天跟 Kubernetes 打交道，即使如此对它的认识依旧浅显，只是停留在部署服务、定位问题上，虽然我还曾基于 CRD 设计出了服务插件化接入，但对深层的控制和网络等依旧知之甚浅。</p>
 <p>一部分原因是当时忙于业务和毕设，没有太多精力去深入，另一方面毕竟 Kubernetes 建立在 <a target="_blank" rel="noopener" href="https://research.google/pubs/pub43438">Google 大规模运行生产工作负载十几年经验</a> 的基础上，结合了社区中最优秀的想法和实践，难度也确实有些大。</p>
 <p>最近看了一些相关的书，发现了一些之前未曾注意到的知识，在这里整理了下，由于不是科普向且查漏补缺，所以本篇的逻辑性与关联性可能不甚清晰。</p>
 <h2 id="Node"><a href="#Node" class="headerlink" title="Node"></a>Node</h2><p>kubelet 有两个参数可以控制镜像删除的行为，一个是 image-gc-high-threshold，另一个是 image-gc-low-threshold，它们的值默认是 85% 和 80%，这意味着当磁盘使用率达到 85% 的时候自动执行清理，并将磁盘使用率降到 80%。不过一般不用担心，由于镜像层次之间的复用性，并不是每次拉取镜像都会额外占用一份镜像空间大小。</p>
